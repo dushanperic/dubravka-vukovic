@@ -89,6 +89,6 @@ npm run build
 
 ## Deployment
 
-The workflow in [`.github/workflows/deploy.yml`](.github/workflows/deploy.yml) deploys the site to GitHub Pages when a commit is pushed to `main`.
+The workflow in [`.github/workflows/deploy.yml`](.github/workflows/deploy.yml) runs the checks below on every pull request and deploys the site to GitHub Pages when a commit is pushed to `main`. Pull request runs build and test the site but do not upload or deploy it.
 
 The workflow uses Node.js 22 and `npm ci`, then runs ESLint, Astro checks, Vitest, the CSpell spelling check, and the Astro production build. It uploads the generated `dist/` directory as a Pages artifact and deploys it to the `github-pages` environment. GitHub Pages must be configured to use GitHub Actions as its build and deployment source.
