@@ -1,5 +1,8 @@
 ---
-import { withBase } from '../i18n/utils';
----
+// Astro i18n requires a root index page; send visitors to the default locale.
+// 301 renders an immediate meta refresh (302 would wait two seconds).
+import { localeUrl } from '../i18n/routing';
+import { defaultLang } from '../i18n/ui';
 
-<meta http-equiv='refresh' content={`0;url=${withBase('/sr-Cyrl-RS/')}`} />
+return Astro.redirect(localeUrl(defaultLang), 301);
+---
