@@ -1,4 +1,5 @@
 import { getAbsoluteLocaleUrl, getRelativeLocaleUrl } from 'astro:i18n';
+import { languages } from './ui';
 import type { Lang } from './utils';
 
 // Astro lowercases locales in URLs by default (`sr-cyrl-rs`); keep the
@@ -11,4 +12,11 @@ export function localeUrl(lang: Lang, path = '') {
 
 export function absoluteLocaleUrl(lang: Lang, path = '') {
   return getAbsoluteLocaleUrl(lang, path, options);
+}
+
+/** Static paths for pages under `src/pages/[lang]/`, one per supported language. */
+export function getLocaleStaticPaths() {
+  return (Object.keys(languages) as Lang[]).map((lang) => ({
+    params: { lang },
+  }));
 }

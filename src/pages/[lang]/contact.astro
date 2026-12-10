@@ -1,0 +1,8 @@
+---
+import Contact from '../../components/views/Contact.astro';
+import { getLocaleStaticPaths } from '../../i18n/routing';
+
+export const getStaticPaths = getLocaleStaticPaths;
+---
+
+<Contact />
