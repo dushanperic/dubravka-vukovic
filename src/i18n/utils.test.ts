@@ -1,6 +1,11 @@
 import { describe, expect, it } from 'vitest';
 import { defaultLang } from './ui';
-import { getLangFromUrl, useTranslations, withBase } from './utils';
+import {
+  getLang,
+  getPathWithoutLocale,
+  useTranslations,
+  withBase,
+} from './utils';
 
 describe('withBase', () => {
   it('adds the configured base path to a path with or without a leading slash', () => {
@@ -9,17 +14,27 @@ describe('withBase', () => {
   });
 });
 
-describe('getLangFromUrl', () => {
-  it('reads the locale from a URL under the configured base path', () => {
-    const url = new URL('https://example.com/dubravka-vukovic/en/about');
-
-    expect(getLangFromUrl(url)).toBe('en');
+describe('getLang', () => {
+  it('returns a supported locale unchanged', () => {
+    expect(getLang('en')).toBe('en');
+    expect(getLang('sr-Latn')).toBe('sr-Latn');
   });
 
-  it('returns the default locale when the URL has no supported locale', () => {
-    const url = new URL('https://example.com/dubravka-vukovic/fr/about');
+  it('falls back to the default locale for a missing or unsupported locale', () => {
+    expect(getLang(undefined)).toBe(defaultLang);
+    expect(getLang('fr')).toBe(defaultLang);
+  });
+});
 
-    expect(getLangFromUrl(url)).toBe(defaultLang);
+describe('getPathWithoutLocale', () => {
+  it('removes the base path and locale segment', () => {
+    expect(getPathWithoutLocale('/dubravka-vukovic/en/about/')).toBe('about');
+    expect(getPathWithoutLocale('/dubravka-vukovic/sr-Cyrl-RS/')).toBe('');
+  });
+
+  it('returns an empty path when the URL has no supported locale', () => {
+    expect(getPathWithoutLocale('/dubravka-vukovic/404')).toBe('');
+    expect(getPathWithoutLocale('/dubravka-vukovic/fr/about')).toBe('');
   });
 });
 
