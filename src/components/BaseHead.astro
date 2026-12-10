@@ -1,5 +1,8 @@
 ---
-import { withBase } from '../i18n/utils';
+import { pathHasLocale } from 'astro:i18n';
+import { defaultLang, languages } from '../i18n/ui';
+import { absoluteLocaleUrl } from '../i18n/routing';
+import { getPathWithoutLocale, withBase, type Lang } from '../i18n/utils';
 
 interface Props {
   title: string;
@@ -14,6 +17,16 @@ const {
   image = '/og-image.jpg',
   canonicalURL = new URL(Astro.url.pathname, Astro.site),
 } = Astro.props;
+
+// Only localized pages get language alternates (not the 404 page)
+const hasLocale = pathHasLocale(Astro.url.pathname);
+const currentPath = getPathWithoutLocale(Astro.url.pathname);
+const alternates = hasLocale
+  ? (Object.keys(languages) as Lang[]).map((lang) => ({
+      lang,
+      href: absoluteLocaleUrl(lang, currentPath),
+    }))
+  : [];
 
 const imageURL = /^https?:\/\//.test(image)
   ? new URL(image)
@@ -45,6 +58,20 @@ const imageURL = /^https?:\/\//.test(image)
 
 <!-- Canonical URL -->
 <link rel='canonical' href={canonicalURL} />
+{
+  alternates.map(({ lang, href }) => (
+    <link rel='alternate' hreflang={lang} href={href} />
+  ))
+}
+{
+  alternates.length > 0 && (
+    <link
+      rel='alternate'
+      hreflang='x-default'
+      href={absoluteLocaleUrl(defaultLang, currentPath)}
+    />
+  )
+}
 
 <!-- Primary Meta Tags -->
 <title>{title}</title>
