@@ -24,7 +24,7 @@ Astro starts a local development server and prints its URL in the terminal.
 
 ## Architecture
 
-Astro routes are file-based and live in `src/pages/`. The site has localized routes for English (`en`), Serbian Cyrillic (`sr-Cyrl-RS`), and Serbian Latin (`sr-Latn`), plus the root and 404 pages. Locales are configured with Astro's built-in i18n routing in `astro.config.mjs`; every locale, including the default `sr-Cyrl-RS`, has a URL prefix, and the root page redirects to the default locale.
+Astro routes are file-based and live in `src/pages/`. The site has localized routes for English (`en`), Serbian Cyrillic (`sr-Cyrl-RS`), and Serbian Latin (`sr-Latn`), plus the root and 404 pages. Each page is defined once in `src/pages/[lang]/` and generated for every language by `getLocaleStaticPaths` in `src/i18n/routing.ts`; adding a language to `languages` in `src/i18n/ui.ts` and to `locales` in `astro.config.mjs` generates its pages. Locales are configured with Astro's built-in i18n routing in `astro.config.mjs`; every locale, including the default `sr-Cyrl-RS`, has a URL prefix, and the root page redirects to the default locale.
 
 ```text
 src/
@@ -33,7 +33,7 @@ src/
   config/           Layout, language, event, and transition configuration
   i18n/             Translation dictionaries, URL helpers, and unit tests
   layouts/          Shared document and page layout
-  pages/            Localized Astro routes
+  pages/            Root redirect, 404, and [lang]/ localized routes
   scripts/          Navigation, page transitions, and browser behavior
   styles/           Global Tailwind and CSS styles
 ```
