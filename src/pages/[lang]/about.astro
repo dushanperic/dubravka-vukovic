@@ -1,0 +1,8 @@
+---
+import Biography from '../../components/views/Biography.astro';
+import { getLocaleStaticPaths } from '../../i18n/routing';
+
+export const getStaticPaths = getLocaleStaticPaths;
+---
+
+<Biography />

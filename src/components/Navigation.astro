@@ -1,13 +1,13 @@
 ---
-import { getLangFromUrl, useTranslations, withBase } from '../i18n/utils';
+import { localeUrl } from '../i18n/routing';
+import { getLang, getPathWithoutLocale, useTranslations } from '../i18n/utils';
 import LangPicker from './LangPicker.astro';
 
-const pathname = Astro.url.pathname;
-const lang = getLangFromUrl(Astro.url);
+const currentPath = getPathWithoutLocale(Astro.url.pathname);
+const lang = getLang(Astro.currentLocale);
 const t = useTranslations(lang);
 
-const isCurrentPage = (path: string) =>
-  pathname.trim().endsWith(`/${path.trim()}`);
+const isCurrentPage = (path: string) => currentPath === path;
 ---
 
 <navigation-controller>
@@ -47,7 +47,7 @@ const isCurrentPage = (path: string) =>
     >
       <li>
         <a
-          href={withBase(`/${lang}/areas`)}
+          href={localeUrl(lang, 'areas')}
           class:list={[isCurrentPage('areas') && 'active-link']}
           aria-current={isCurrentPage('areas') ? 'page' : undefined}
           class='leading-0'
@@ -57,7 +57,7 @@ const isCurrentPage = (path: string) =>
       </li>
       <li>
         <a
-          href={withBase(`/${lang}/about`)}
+          href={localeUrl(lang, 'about')}
           class:list={[isCurrentPage('about') && 'active-link']}
           aria-current={isCurrentPage('about') ? 'page' : undefined}
           class='leading-0'
@@ -67,7 +67,7 @@ const isCurrentPage = (path: string) =>
       </li>
       <li>
         <a
-          href={withBase(`/${lang}/contact`)}
+          href={localeUrl(lang, 'contact')}
           class:list={[isCurrentPage('contact') && 'active-link']}
           aria-current={isCurrentPage('contact') ? 'page' : undefined}
           class='leading-0'

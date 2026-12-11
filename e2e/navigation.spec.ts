@@ -12,15 +12,18 @@ test('Navigates between pages from the primary navigation', async ({
   });
 
   await navigation.getByRole('link', { name: 'Legal Areas' }).click();
-  await expect(page).toHaveURL(`${basePath}/areas`);
+  await expect(page).toHaveURL(`${basePath}/areas/`);
   await expect(page).toHaveTitle('Legal Areas | Lawyer Dubravka Vuković');
+  await expect(
+    navigation.getByRole('link', { name: 'Legal Areas' }),
+  ).toHaveAttribute('aria-current', 'page');
 
   await navigation.getByRole('link', { name: 'Biography' }).click();
-  await expect(page).toHaveURL(`${basePath}/about`);
+  await expect(page).toHaveURL(`${basePath}/about/`);
   await expect(page).toHaveTitle('Biography | Lawyer Dubravka Vuković');
 
   await navigation.getByRole('link', { name: 'Contact' }).click();
-  await expect(page).toHaveURL(`${basePath}/contact`);
+  await expect(page).toHaveURL(`${basePath}/contact/`);
   await expect(page).toHaveTitle('Contact | Lawyer Dubravka Vuković');
 });
 
@@ -55,7 +58,7 @@ test('Opens the mobile navigation and navigates to a page', async ({
   await expect(navigation).toBeVisible();
 
   await navigation.getByRole('link', { name: 'Biography' }).click();
-  await expect(page).toHaveURL(`${basePath}/about`);
+  await expect(page).toHaveURL(`${basePath}/about/`);
 });
 
 test('Skip link navigates to the main content', async ({ page }) => {

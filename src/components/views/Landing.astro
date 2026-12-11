@@ -1,11 +1,11 @@
 ---
 import { LAYOUT_TYPE_KEY } from '../../config/layout';
-import { getLangFromUrl, useTranslations } from '../../i18n/utils';
+import { getLang, useTranslations } from '../../i18n/utils';
 import Main from '../../layouts/main.astro';
 import Section from '../Section.astro';
 import TextSlideUp from '../TextSlideUp.astro';
 
-const lang = getLangFromUrl(Astro.url);
+const lang = getLang(Astro.currentLocale);
 const t = useTranslations(lang);
 ---
 

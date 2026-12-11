@@ -1,9 +1,10 @@
 ---
-import { getLangFromUrl, useTranslations, withBase } from '../i18n/utils';
+import { localeUrl } from '../i18n/routing';
+import { getLang, useTranslations } from '../i18n/utils';
 import AssociationLogoLink from './AssociationLogoLink.astro';
 import Container from './ui/Container.astro';
 
-const lang = getLangFromUrl(Astro.url);
+const lang = getLang(Astro.currentLocale);
 const t = useTranslations(lang);
 
 const currentYear = new Date().getFullYear();
@@ -38,7 +39,7 @@ const currentYear = new Date().getFullYear();
         <ul class=''>
           <li>
             <a
-              href={withBase(`/${lang}/terms`)}
+              href={localeUrl(lang, 'terms')}
               class='text-base! leading-relaxed!'
             >
               {t('nav.terms')}
@@ -46,7 +47,7 @@ const currentYear = new Date().getFullYear();
           </li>
           <li>
             <a
-              href={withBase(`/${lang}/disclaimer`)}
+              href={localeUrl(lang, 'disclaimer')}
               class='text-base! leading-relaxed!'
             >
               {t('nav.disclaimer')}

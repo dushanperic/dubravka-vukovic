@@ -24,7 +24,7 @@ Astro starts a local development server and prints its URL in the terminal.
 
 ## Architecture
 
-Astro routes are file-based and live in `src/pages/`. The site has localized routes for English (`en`), Serbian Cyrillic (`sr-Cyrl-RS`), and Serbian Latin (`sr-Latn`), plus the root and 404 pages.
+Astro routes are file-based and live in `src/pages/`. The site has localized routes for English (`en`), Serbian Cyrillic (`sr-Cyrl-RS`), and Serbian Latin (`sr-Latn`), plus the root and 404 pages. Each page is defined once in `src/pages/[lang]/` and generated for every language by `getLocaleStaticPaths` in `src/i18n/routing.ts`; adding a language to `languages` in `src/i18n/ui.ts` and to `locales` in `astro.config.mjs` generates its pages. Locales are configured with Astro's built-in i18n routing in `astro.config.mjs`; every locale, including the default `sr-Cyrl-RS`, has a URL prefix, and the root page redirects to the default locale.
 
 ```text
 src/
@@ -33,12 +33,12 @@ src/
   config/           Layout, language, event, and transition configuration
   i18n/             Translation dictionaries, URL helpers, and unit tests
   layouts/          Shared document and page layout
-  pages/            Localized Astro routes
+  pages/            Root redirect, 404, and [lang]/ localized routes
   scripts/          Navigation, page transitions, and browser behavior
   styles/           Global Tailwind and CSS styles
 ```
 
-Localized content is maintained in `src/i18n/ui.ts`. The helpers in `src/i18n/utils.ts` resolve the active language, retrieve translations, and add Astro's configured base path to internal URLs. Shared page structure and metadata are provided by `src/layouts/main.astro` and `src/components/BaseHead.astro`.
+Localized content is maintained in `src/i18n/ui.ts`. The helpers in `src/i18n/utils.ts` resolve the active language from `Astro.currentLocale`, retrieve translations, and add Astro's configured base path to asset URLs. `src/i18n/routing.ts` builds localized page URLs with `astro:i18n`, keeping the locale casing (`sr-Cyrl-RS`) that Astro would otherwise lowercase. Each localized page lists its language alternates as `hreflang` links. Shared page structure and metadata are provided by `src/layouts/main.astro` and `src/components/BaseHead.astro`.
 
 The site URL and GitHub Pages base path are configured in `astro.config.mjs`. The matching base is set in `vitest.config.ts` so URL helper tests run with the production path.
 

@@ -7,6 +7,13 @@ import { defineConfig } from 'astro/config';
 export default defineConfig({
   site: 'https://dushanperic.github.io',
   base: '/dubravka-vukovic',
+  i18n: {
+    locales: ['sr-Cyrl-RS', 'sr-Latn', 'en'],
+    defaultLocale: 'sr-Cyrl-RS',
+    routing: {
+      prefixDefaultLocale: true,
+    },
+  },
   vite: {
     plugins: [tailwindcss()],
   },
