@@ -72,3 +72,20 @@ test('Skip link navigates to the main content', async ({ page }) => {
   await expect(page).toHaveURL(/#main$/);
   await expect(page.getByRole('main')).toHaveJSProperty('id', 'main');
 });
+
+test('Opens the disclaimer page from the footer navigation', async ({
+  page,
+}) => {
+  await page.goto(`${basePath}/`);
+
+  // The fixed footer sits behind the main content until the end of the page.
+  await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
+
+  await page
+    .getByRole('navigation', { name: 'Footer navigation' })
+    .getByRole('link', { name: 'Disclaimer' })
+    .click();
+
+  await expect(page).toHaveURL(`${basePath}/disclaimer/`);
+  await expect(page).toHaveTitle('Disclaimer | Lawyer Dubravka Vuković');
+});
