@@ -1,0 +1,8 @@
+---
+import Disclaimer from '../../components/views/Disclaimer.astro';
+import { getLocaleStaticPaths } from '../../i18n/routing';
+
+export const getStaticPaths = getLocaleStaticPaths;
+---
+
+<Disclaimer />
