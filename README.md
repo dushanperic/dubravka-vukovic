@@ -28,12 +28,11 @@ Astro routes are file-based and live in `src/pages/`. The site has localized rou
 
 ```text
 src/
-  components/       Shared site chrome, UI, and page views
-    views/          Landing, biography, legal areas, contact, terms, and disclaimer content
+  components/       Shared site chrome and UI
   config/           Layout, language, event, and transition configuration
   i18n/             Translation dictionaries, URL helpers, and unit tests
   layouts/          Shared document and page layout
-  pages/            Root redirect, 404, and [lang]/ localized routes
+  pages/            Root redirect, 404, and [lang]/ localized pages with their content
   scripts/          Navigation, page transitions, and browser behavior
   styles/           Global Tailwind and CSS styles
 ```
