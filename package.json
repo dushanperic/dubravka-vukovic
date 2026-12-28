@@ -10,7 +10,7 @@
     "lint": "eslint .",
     "check": "astro check",
     "test": "vitest run",
-    "spellcheck": "cspell --no-progress \"src/i18n/**/*\" \"src/components/**/*\"",
+    "spellcheck": "cspell --no-progress \"src/i18n/**/*\" \"src/components/**/*\" \"src/pages/**/*\"",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "test:e2e": "playwright test"

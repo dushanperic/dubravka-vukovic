@@ -1,8 +1,19 @@
 ---
-import Landing from '../../components/views/Landing.astro';
+import Main from '../../layouts/main.astro';
+import Section from '../../components/Section.astro';
+import TextSlideUp from '../../components/TextSlideUp.astro';
+import { LAYOUT_TYPE_KEY } from '../../config/layout';
 import { getLocaleStaticPaths } from '../../i18n/routing';
+import { getLang, useTranslations } from '../../i18n/utils';
 
 export const getStaticPaths = getLocaleStaticPaths;
+
+const lang = getLang(Astro.currentLocale);
+const t = useTranslations(lang);
 ---
 
-<Landing />
+<Main title={`${t('site.title')}`} layout={LAYOUT_TYPE_KEY.COL_3}>
+  <Section class='md:col-span-2 [&>div>h1]:text-2xl!'>
+    <TextSlideUp text={t('landing.title')} maxWidth='1200px' />
+  </Section>
+</Main>

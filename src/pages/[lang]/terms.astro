@@ -1,8 +1,27 @@
 ---
-import TermsOfUse from '../../components/views/TermsOfUse.astro';
+import PageTitle from '../../components/PageTitle.astro';
+import Section from '../../components/Section.astro';
+import { LAYOUT_TYPE_KEY } from '../../config/layout';
 import { getLocaleStaticPaths } from '../../i18n/routing';
+import { getLang, useTranslations } from '../../i18n/utils';
+import Main from '../../layouts/main.astro';
 
 export const getStaticPaths = getLocaleStaticPaths;
+
+const lang = getLang(Astro.currentLocale);
+const t = useTranslations(lang);
 ---
 
-<TermsOfUse />
+<Main
+  title={`${t('terms_of_use.title')} | ${t('site.title')}`}
+  pageTitle={t('terms_of_use.title')}
+  layout={LAYOUT_TYPE_KEY.COL_3}
+>
+  <Section id='terms_of_use' class='md:col-span-2 xl:col-span-1'>
+    <PageTitle text={t('terms_of_use.title')} cls='md:hidden' />
+
+    <p class='max-w-full whitespace-pre-line'>
+      {t('terms_of_use.content')}
+    </p>
+  </Section>
+</Main>
