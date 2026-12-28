@@ -1,0 +1,24 @@
+---
+import { getLang, useTranslations } from '../../i18n/utils';
+import Section from '../Section.astro';
+import PageTitle from '../PageTitle.astro';
+import Main from '../../layouts/main.astro';
+import { LAYOUT_TYPE_KEY } from '../../config/layout';
+
+const lang = getLang(Astro.currentLocale);
+const t = useTranslations(lang);
+---
+
+<Main
+  title={`${t('disclaimer.title')} | ${t('site.title')}`}
+  pageTitle={t('disclaimer.title')}
+  layout={LAYOUT_TYPE_KEY.COL_3}
+>
+  <Section id='disclaimer' class='md:col-span-2 xl:col-span-1'>
+    <PageTitle text={t('disclaimer.title')} cls='md:hidden' />
+
+    <p class='max-w-full whitespace-pre-line'>
+      {t('disclaimer.content')}
+    </p>
+  </Section>
+</Main>
