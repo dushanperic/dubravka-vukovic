@@ -1,8 +1,63 @@
 ---
-import Areas from '../../components/views/Areas.astro';
+import PageTitle from '../../components/PageTitle.astro';
+import Section from '../../components/Section.astro';
+import { LAYOUT_TYPE_KEY } from '../../config/layout';
 import { getLocaleStaticPaths } from '../../i18n/routing';
+import { getLang, useTranslations } from '../../i18n/utils';
+import Main from '../../layouts/main.astro';
 
 export const getStaticPaths = getLocaleStaticPaths;
+
+const lang = getLang(Astro.currentLocale);
+const t = useTranslations(lang);
+
+type AreaType =
+  | 'legal_area.family_law'
+  | 'legal_area.criminal_law'
+  | 'legal_area.inheritance_law';
+
+const legalAreas = [
+  {
+    title: 'legal_area.family_law' as AreaType,
+    url: 'https://www.paragraf.ba/propisi/republika-srpska/porodicni-zakon.html',
+    info: '("Sl. glasnik RS", br. 17/2023, 27/2024, 20/2025 - odluka US i 61/2025)',
+  },
+  {
+    title: 'legal_area.criminal_law' as AreaType,
+    url: 'https://www.paragraf.ba/propisi/republika-srpska/krivicni-zakon-republike-srpske.html',
+    info: '("Sl. glasnik RS", br. 64/2017, 104/2018 - odluka US, 15/2021, 89/2021, 73/2023, "Sl. glasnik BiH", br. 9/2024 - odluka US BiH, "Sl. glasnik RS" 105/2024 - odluka US, 19/2025, "Sl. glasnik BiH", br. 14/2025 - odluka US BiH i "Sl. glasnik RS", br. 31/2025, 85/2025 - odluka US, 25/2026 i 78/2026)',
+  },
+  {
+    title: 'legal_area.inheritance_law' as AreaType,
+    url: 'https://www.paragraf.ba/propisi/republika-srpska/zakon-o-nasljedjivanju.html',
+    info: '("Sl. glasnik RS", br. 64/2017, 104/2018 - odluka US, 15/2021, 89/2021, 73/2023, "Sl. glasnik BiH", br. 9/2024 - odluka US BiH, "Sl. glasnik RS" 105/2024 - odluka US, 19/2025, "Sl. glasnik BiH", br. 14/2025 - odluka US BiH i "Sl. glasnik RS", br. 31/2025, 85/2025 - odluka US, 25/2026 i 78/2026)',
+  },
+];
 ---
 
-<Areas />
+<Main
+  title={`${t('areas.title')} | ${t('site.title')}`}
+  pageTitle={t('areas.title')}
+  layout={LAYOUT_TYPE_KEY.COL_3}
+>
+  <Section id='areas' class='md:col-span-2 2xl:col-span-1'>
+    <PageTitle text={t('areas.title')} cls='md:hidden' />
+    <ul class='flex max-w-full flex-col gap-6'>
+      {
+        legalAreas.map((item) => (
+          <li>
+            <p class='mb-1'>{t(item.title)}</p>
+            <a
+              href={item.url}
+              target='_blank'
+              rel='noopener noreferrer'
+              class='line-clamp-1 block w-auto text-sm! leading-normal break-all'
+            >
+              {item.info}
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </Section>
+</Main>
